@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticker Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌱 Sticker Farm</h1>
+    <nav>
+      <button class="tab active" data-tab="capture">Capture</button>
+      <button class="tab" data-tab="board">Board <span id="count" class="badge" hidden></span></button>
+    </nav>
+  </header>
+
+  <div id="idea-bar">
+    <div id="idea-start">
+      <button id="idea-btn" class="btn ghost" type="button">💡 Out of ideas?</button>
+    </div>
+    <p id="idea-text" hidden>
+      <span>Draw: <b id="idea-word"></b></span>
+      <span id="idea-clock" hidden></span>
+      <button id="idea-next" class="btn ghost" type="button" title="Another idea">🎲 Another</button>
+      <button id="idea-timer-btn" class="btn ghost" type="button" title="Start a 60 second countdown for this prompt">⏱ Race the clock: 60s</button>
+    </p>
+  </div>
+
+  <main>
+    <!-- CAPTURE -->
+    <section id="view-capture" class="view active">
+      <div id="camera-panel">
+        <div id="camera-wrap">
+          <video id="video" playsinline muted autoplay></video>
+          <div id="guide"><span>Fill this frame with your paper</span></div>
+          <div id="flash"></div>
+        </div>
+        <p id="cam-msg" hidden></p>
+        <div class="controls">
+          <label class="btn ghost">Upload photo<input type="file" id="file" accept="image/*" hidden></label>
+          <button id="snap" aria-label="Snap doodle" title="Snap"></button>
+          <span class="spacer"></span>
+        </div>
+        <p class="tip">Tip: use a dark pen, good light, and hold the paper flat.</p>
+      </div>
+
+      <div id="review" hidden>
+        <div class="preview-wrap">
+          <canvas id="preview"></canvas>
+          <div id="cropper" hidden>
+            <canvas id="crop-img"></canvas>
+            <div id="crop-box">
+              <i class="ch" data-h="nw"></i><i class="ch" data-h="n"></i><i class="ch" data-h="ne"></i>
+              <i class="ch" data-h="w"></i><i class="ch" data-h="e"></i>
+              <i class="ch" data-h="sw"></i><i class="ch" data-h="s"></i><i class="ch" data-h="se"></i>
+            </div>
+          </div>
+          <small id="crop-hint" class="hint" hidden>Drag the box or its handles, then tap Done.</small>
+          <button id="crop-toggle" class="btn ghost" type="button">✂ Crop</button>
+          <p id="no-ink" hidden>Couldn't find any lines. Retake with a darker pen and better light.</p>
+        </div>
+        <div class="panel">
+          <label class="row">Pen thickness
+            <input type="range" id="thick" min="0" max="4" step="0.1" value="1.5">
+          </label>
+          <div class="row">Pen color
+            <div id="ink-swatches" class="swatches"></div>
+          </div>
+          <div class="row">Fill colors
+            <div id="swatches" class="swatches"></div>
+            <small class="hint">Pick a color, then <b>tap a part of the sticker</b> to paint it.</small>
+            <button id="fill-all" class="btn ghost small" type="button">Fill everything with this color</button>
+          </div>
+          <div class="actions">
+            <button id="retake" class="btn ghost">↺ Retake</button>
+            <button id="add" class="btn primary">Add to board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD -->
+    <section id="view-board" class="view">
+      <div class="toolbar">
+        <button id="new" class="btn primary">＋ New sticker</button>
+        <button id="undo" class="btn ghost small" type="button" title="Undo (Ctrl/⌘+Z)">↶ Undo</button>
+        <span class="spacer"></span>
+        <button id="export" class="btn ghost">Save board</button>
+        <button id="clear" class="btn ghost danger">Clear</button>
+      </div>
+      <div id="board">
+        <p id="empty">Your board is empty.<br>Snap a doodle to make your first sticker!</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script src="sticker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "sticker-farm",
+  "version": "1.0.0",
+  "description": "Doodle-to-sticker board with shared real-time rooms",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}
